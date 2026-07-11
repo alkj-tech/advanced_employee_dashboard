@@ -20,7 +20,7 @@ async function loadEmployees() {
           }
 
           tbody.innerHTML = employees.map(employee => {
-            const rawId = employee._id && typeof employee._id === 'object' && employee._id.$oid ? employee._id.$oid : employee._id;
+            const rawId = employee._id && typeof employee._id === 'object' && employee._id.$oid ? employee._id.$oid : employee.employee_id;
             const shortId = rawId ? String(rawId).slice(-6) : '';
             return `
               <tr>
