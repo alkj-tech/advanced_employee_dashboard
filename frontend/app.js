@@ -1,4 +1,4 @@
-const apiBase = 'http://localhost:3000/api/employees';
+const apiBase = 'http://localhost:3000/api/employees/get';
 const modal = new bootstrap.Modal(document.getElementById('employeeModal'));
 
 
@@ -6,6 +6,7 @@ async function loadEmployees() {
         try {
           const response = await fetch(apiBase);
           const employees = await response.json();
+          console.log('Fetched employees:', employees);
 
           const tbody = document.getElementById('employeeTableBody');
           const totalCount = document.getElementById('totalCount');
@@ -20,7 +21,7 @@ async function loadEmployees() {
           }
 
           tbody.innerHTML = employees.map(employee => {
-            const rawId = employee._id && typeof employee._id === 'object' && employee._id.$oid ? employee._id.$oid : employee.employee_id;
+            const rawId = employee.employee_id;
             const shortId = rawId ? String(rawId).slice(-6) : '';
             return `
               <tr>
@@ -32,6 +33,9 @@ async function loadEmployees() {
                       <div class="text-muted small">ID: ${shortId}</div>
                     </div>
                   </div>
+                </td>
+                <td>
+                  ${employee.age || '-'}
                 </td>
                 <td>${employee.salary || '-'}</td>
                 <td>${employee.position || '-'}</td>
@@ -110,7 +114,7 @@ async function editEmployee(id) {
         try {
           const response = await fetch(`${apiBase}/${id}`);
           const employee = await response.json();
-          const employeeId = employee._id && typeof employee._id === 'object' && employee._id.$oid ? employee._id.$oid : employee._id;
+          const employeeId = employee.employee_id;
 
           document.getElementById('employeeId').value = employeeId || '';
           document.getElementById('name').value = employee.name || '';

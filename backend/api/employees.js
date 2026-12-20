@@ -52,7 +52,7 @@ function buildEmployeeDocument(input = {}) {
   };
 }
 
-router.get('/', async (req, res) => {
+router.get('/get', async (req, res) => {
   try {
     const collection = await getEmployeesCollection();
     const employees = await collection.find({}).toArray();
@@ -62,10 +62,15 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.get('/:id', async (req, res) => {
+router.get('/get/:id', async (req, res) => {
   try {
+    const employeeId = Number(req.params.id);
+    if (!Number.isInteger(employeeId)) {
+      return res.status(400).json({ message: 'Employee ID must be an integer' });
+    }
+
     const collection = await getEmployeesCollection();
-    const employee = await collection.findOne({ _id: new ObjectId(req.params.id) });
+    const employee = await collection.findOne({ employee_id: employeeId });
 
     if (!employee) {
       return res.status(404).json({ message: 'Employee not found' });
@@ -77,21 +82,29 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/get', async (req, res) => {
   try {
     const collection = await getEmployeesCollection();
     const employeeDocument = buildEmployeeDocument(req.body);
-    const result = await collection.insertOne(employeeDocument);
-    res.status(201).json({ message: 'Employee created', id: result.insertedId });
+    await collection.insertOne(employeeDocument);
+    res.status(201).json({
+      message: 'Employee created',
+      employee_id: employeeDocument.employee_id,
+    });
   } catch (error) {
     res.status(500).json({ message: 'Failed to create employee', error: error.message });
   }
 });
 
-router.put('/:id', async (req, res) => {
+router.put('/get/:id', async (req, res) => {
   try {
+    const employeeId = Number(req.params.id);
+    if (!Number.isInteger(employeeId)) {
+      return res.status(400).json({ message: 'Employee ID must be an integer' });
+    }
+
     const collection = await getEmployeesCollection();
-    const existingEmployee = await collection.findOne({ _id: new ObjectId(req.params.id) });
+    const existingEmployee = await collection.findOne({ employee_id: employeeId });
 
     if (!existingEmployee) {
       return res.status(404).json({ message: 'Employee not found' });
@@ -100,12 +113,14 @@ router.put('/:id', async (req, res) => {
     const updatedDocument = buildEmployeeDocument({
       ...existingEmployee,
       ...req.body,
-      _id: existingEmployee._id,
+      employee_id: existingEmployee.employee_id,
     });
 
-    const result = await collection.updateOne(
-      { _id: existingEmployee._id },
-      { $set: updatedDocument }
+    const employeeFields = { ...updatedDocument };
+    delete employeeFields._id;
+    await collection.updateOne(
+      { employee_id: existingEmployee.employee_id },
+      { $set: employeeFields }
     );
 
     res.json({ message: 'Employee updated' });
@@ -114,10 +129,15 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/get/:id', async (req, res) => {
   try {
+    const employeeId = Number(req.params.id);
+    if (!Number.isInteger(employeeId)) {
+      return res.status(400).json({ message: 'Employee ID must be an integer' });
+    }
+
     const collection = await getEmployeesCollection();
-    const result = await collection.deleteOne({ _id: new ObjectId(req.params.id) });
+    const result = await collection.deleteOne({ employee_id: employeeId });
 
     if (result.deletedCount === 0) {
       return res.status(404).json({ message: 'Employee not found' });

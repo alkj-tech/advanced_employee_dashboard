@@ -19,6 +19,7 @@ In a real business setting, this kind of app can help teams maintain a basic wor
 ## Tech Stack (Top to Bottom)
 
 ### 1. Frontend
+
 - HTML for the page structure
 - CSS for styling and layout
 - Bootstrap for responsive UI components and styling
@@ -26,11 +27,13 @@ In a real business setting, this kind of app can help teams maintain a basic wor
 - Fetch API to call the backend service
 
 ### 2. Backend
+
 - Node.js as the runtime environment
 - Express.js as the web server and API framework
 - CORS enabled to allow frontend requests from the local development environment
 
 ### 3. Database
+
 - MongoDB as the data storage layer
 - Mongoose-style document storage is handled through the MongoDB Node.js driver
 
@@ -46,12 +49,14 @@ In a real business setting, this kind of app can help teams maintain a basic wor
 ## Request Flow Example
 
 ### Read employees
+
 - Browser calls: GET /api/employees/get
 - Backend route handles the request
 - Database returns all employee documents
 - Frontend displays them in the table
 
 ### Create employee
+
 - Browser submits employee form data
 - Frontend sends POST /api/employees
 - Backend builds a new employee document
@@ -59,6 +64,7 @@ In a real business setting, this kind of app can help teams maintain a basic wor
 - Frontend refreshes the employee list
 
 ### Update/Delete employee
+
 - Browser sends PUT or DELETE requests with the employee ID
 - Backend locates the matching record in MongoDB
 - The database updates or removes the record
@@ -77,12 +83,14 @@ In a real business setting, this kind of app can help teams maintain a basic wor
 ## Local Setup
 
 ### Prerequisites
+
 - Node.js installed
 - MongoDB running locally on port 27017
 
 ### Run the app
 
 1. Start the backend server:
+
    ```bash
    cd backend
    npm install

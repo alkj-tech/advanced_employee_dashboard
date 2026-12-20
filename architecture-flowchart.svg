@@ -1,0 +1,75 @@
+<svg width="1600" height="1100" viewBox="0 0 1600 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1100" fill="#f8fbff"/>
+  <rect x="40" y="30" width="1520" height="1040" rx="24" fill="#ffffff" stroke="#d7e7fb" stroke-width="2"/>
+  <text x="800" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#183153">Employee Dashboard - High Level Architecture</text>
+  <text x="800" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#546a84">Browser UI, API calls, backend routing, and MongoDB data flow</text>
+
+  <rect x="90" y="180" width="300" height="210" rx="18" fill="#eef6ff" stroke="#6a9bcc" stroke-width="2"/>
+  <text x="240" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#183153">1. UI Layer</text>
+  <text x="240" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355372">Frontend files: index.html + app.js</text>
+  <rect x="120" y="275" width="240" height="90" rx="12" fill="#ffffff" stroke="#b7d2ec"/>
+  <text x="240" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#183153">Dashboard View</text>
+  <text x="240" y="331" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4d647f">Employee table, stats cards, add/edit modal</text>
+
+  <rect x="470" y="180" width="660" height="220" rx="18" fill="#f5f7ff" stroke="#7b8ff5" stroke-width="2"/>
+  <text x="800" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#183153">2. Frontend Logic</text>
+  <text x="800" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#4a5f84">JavaScript handles user actions and API requests</text>
+  <rect x="500" y="270" width="180" height="100" rx="12" fill="#ffffff" stroke="#bcc9f2"/>
+  <text x="590" y="302" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#183153">loadEmployees()</text>
+  <text x="590" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5a6f8f">GET /api/employees</text>
+  <rect x="705" y="270" width="180" height="100" rx="12" fill="#ffffff" stroke="#bcc9f2"/>
+  <text x="795" y="302" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#183153">saveEmployee()</text>
+  <text x="795" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5a6f8f">POST or PUT to /api/employees</text>
+  <rect x="910" y="270" width="180" height="100" rx="12" fill="#ffffff" stroke="#bcc9f2"/>
+  <text x="1000" y="302" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#183153">deleteEmployee()</text>
+  <text x="1000" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5a6f8f">DELETE /api/employees/:id</text>
+
+  <rect x="1180" y="180" width="310" height="210" rx="18" fill="#fef9ef" stroke="#d97757" stroke-width="2"/>
+  <text x="1335" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#183153">3. API Layer</text>
+  <text x="1335" y="252" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7a4b2e">Express server + route handlers</text>
+  <rect x="1210" y="275" width="250" height="90" rx="12" fill="#ffffff" stroke="#f1c29d"/>
+  <text x="1335" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#183153">/api/employees router</text>
+  <text x="1335" y="331" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6b4b34">GET, POST, PUT, DELETE logic</text>
+
+  <rect x="240" y="470" width="1120" height="500" rx="24" fill="#f9fcff" stroke="#87b3d8" stroke-width="2"/>
+  <text x="800" y="520" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#183153">4. Backend Flow and Database Layer</text>
+
+  <rect x="300" y="560" width="250" height="140" rx="16" fill="#eef6ff" stroke="#6a9bcc"/>
+  <text x="425" y="595" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#183153">Express Server</text>
+  <text x="425" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#45637c">server.js</text>
+  <text x="425" y="648" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c748d">CORS, JSON parsing, static files</text>
+
+  <rect x="590" y="560" width="250" height="140" rx="16" fill="#f8f4ff" stroke="#8b7fd6"/>
+  <text x="715" y="595" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#183153">Employees Router</text>
+  <text x="715" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5d5183">api/employees.js</text>
+  <text x="715" y="648" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6b648e">Builds employee documents and handles CRUD</text>
+
+  <rect x="880" y="560" width="250" height="140" rx="16" fill="#f3fff7" stroke="#5a9f63"/>
+  <text x="1005" y="595" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#183153">Database Layer</text>
+  <text x="1005" y="625" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#376944">db/index.js</text>
+  <text x="1005" y="648" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4f7257">Connects to MongoDB and provides collection access</text>
+
+  <rect x="390" y="760" width="820" height="160" rx="16" fill="#ffffff" stroke="#b6d6eb"/>
+  <text x="800" y="795" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#183153">MongoDB Operations</text>
+  <text x="800" y="825" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4e6780">find(), findOne(), insertOne(), updateOne(), deleteOne()</text>
+  <text x="800" y="852" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4e6780">Database: ALKJ-Interns / collection: employees</text>
+  <text x="800" y="878" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4e6780">Responses return as JSON to the frontend for table refresh and modal updates</text>
+
+  <path d="M 360 365 L 360 430 L 800 430 L 800 470" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 590 370 L 590 430 L 800 430" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 1000 370 L 1000 430 L 800 430" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 425 700 L 425 730 L 800 730 L 800 760" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 715 700 L 715 730 L 800 730" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 1005 700 L 1005 730 L 800 730" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M 240 365 L 240 430 L 800 430" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 1335 365 L 1335 430 L 800 430" stroke="#183153" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#183153"/>
+    </marker>
+  </defs>
+
+  <text x="800" y="982" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#183153">Summary: The user interacts with the UI, the frontend calls the backend API, the backend talks to MongoDB, and the result is rendered back in the dashboard.</text>
+</svg>
